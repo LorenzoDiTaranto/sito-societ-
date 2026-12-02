@@ -28,15 +28,15 @@
   <style>
     :root {
       --ink: #1c1a17;
-      --ink-soft: #3a3530;
-      --muted: #6b635a;
+      --ink-soft: #2e2a25;
+      --muted: #4a433c;
       --paper: #f3eee6;
       --paper-deep: #ebe4d8;
       --yellow: #ffd000;
-      --yellow-deep: #c9a400;
+      --yellow-deep: #8a7000;
       --red: #c8102e;
-      --line: rgba(28, 26, 23, 0.12);
-      --line-strong: rgba(28, 26, 23, 0.22);
+      --line: rgba(28, 26, 23, 0.14);
+      --line-strong: rgba(28, 26, 23, 0.26);
       --header-h: 72px;
       --radius: 6px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -103,19 +103,20 @@
     }
 
     .site-header.is-over-hero:not(.is-scrolled) {
-      background: linear-gradient(180deg, rgba(28, 26, 23, 0.78) 0%, rgba(28, 26, 23, 0.35) 72%, transparent 100%);
-      backdrop-filter: none;
+      background: rgba(28, 26, 23, 0.82);
+      backdrop-filter: blur(8px);
     }
 
     .site-header.is-over-hero:not(.is-scrolled) .brand-link {
-      background: rgba(243, 238, 230, 0.94);
+      background: rgba(243, 238, 230, 0.96);
       padding: 0.3rem 0.55rem;
       border-radius: var(--radius);
     }
 
     .site-header.is-over-hero:not(.is-scrolled) .nav-link,
     .site-header.is-over-hero:not(.is-scrolled) .nav-toggle {
-      color: #f7f2ea;
+      color: #fff8ea;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
 
     .header-inner {
@@ -288,25 +289,35 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(28, 26, 23, 0.45) 0%, rgba(28, 26, 23, 0.28) 38%, rgba(28, 26, 23, 0.82) 100%),
-        linear-gradient(90deg, rgba(28, 26, 23, 0.55) 0%, transparent 55%);
+        linear-gradient(180deg, rgba(20, 18, 15, 0.72) 0%, rgba(20, 18, 15, 0.45) 36%, rgba(20, 18, 15, 0.88) 100%),
+        linear-gradient(90deg, rgba(20, 18, 15, 0.78) 0%, rgba(20, 18, 15, 0.35) 58%, transparent 78%);
     }
 
-    .hero-content {
+    .hero-shell {
       position: relative;
       z-index: 1;
       padding: calc(var(--header-h) + 3rem) 0 4.5rem;
-      max-width: 38rem;
+    }
+
+    .hero-content {
+      max-width: 40rem;
+      padding: 1.5rem 1.6rem 1.7rem;
+      background: rgba(16, 14, 12, 0.82);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--yellow);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
     }
 
     .hero-brand {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(2.4rem, 6.2vw, 4.4rem);
+      font-size: clamp(2.2rem, 5.6vw, 3.8rem);
       line-height: 1.05;
       letter-spacing: -0.02em;
-      margin-bottom: 1.1rem;
+      margin-bottom: 0.85rem;
+      color: #fffaf0;
       text-wrap: balance;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
     }
 
     .hero-brand em {
@@ -317,19 +328,29 @@
 
     .hero-headline {
       font-family: var(--font-display);
-      font-weight: 550;
-      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
-      line-height: 1.25;
+      font-weight: 600;
+      font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+      line-height: 1.3;
       margin-bottom: 0.85rem;
-      color: #fff8e8;
+      color: #fffaf0;
       text-wrap: balance;
     }
 
     .hero-lede {
       font-size: 1.02rem;
-      color: rgba(247, 242, 234, 0.88);
-      max-width: 34rem;
-      margin-bottom: 1.75rem;
+      color: #f0e8db;
+      max-width: 36rem;
+      margin-bottom: 1.15rem;
+      line-height: 1.55;
+    }
+
+    .hero-secondary {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow);
     }
 
     .hero-actions {
@@ -388,18 +409,11 @@
       transform: translateY(-1px);
     }
 
-    .hero-enter .hero-brand,
-    .hero-enter .hero-headline,
-    .hero-enter .hero-lede,
-    .hero-enter .hero-actions {
+    .hero-enter .hero-content {
       opacity: 0;
       transform: translateY(18px);
       animation: heroRise 0.85s var(--ease) forwards;
     }
-
-    .hero-enter .hero-headline { animation-delay: 0.12s; }
-    .hero-enter .hero-lede { animation-delay: 0.22s; }
-    .hero-enter .hero-actions { animation-delay: 0.34s; }
 
     .hero-enter .hero-media img {
       animation: heroZoom 1.4s var(--ease) forwards;
@@ -420,9 +434,9 @@
     }
 
     .section-kicker {
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--yellow-deep);
       margin-bottom: 0.65rem;
@@ -440,17 +454,19 @@
 
     .section-lede {
       color: var(--muted);
-      max-width: 38rem;
+      max-width: 40rem;
       margin-bottom: 2.25rem;
+      font-size: 1.05rem;
     }
 
     .section-dark {
       background: var(--ink);
-      color: var(--paper);
+      color: #f7f1e7;
     }
 
     .section-dark .section-kicker { color: var(--yellow); }
-    .section-dark .section-lede { color: rgba(243, 238, 230, 0.72); }
+    .section-dark .section-lede { color: #e8dfd0; }
+    .section-dark .section-title { color: #fffaf0; }
 
     .reveal {
       opacity: 0;
@@ -479,13 +495,18 @@
       gap: 0.85rem;
     }
 
+    .azienda-copy p {
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+    }
+
     .azienda-points li {
       display: grid;
       grid-template-columns: 10px 1fr;
       gap: 0.85rem;
       align-items: start;
-      color: var(--ink-soft);
-      font-size: 0.98rem;
+      color: var(--ink);
+      font-size: 1rem;
     }
 
     .azienda-points li::before {
@@ -556,11 +577,11 @@
     }
 
     .service-meta {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--yellow-deep);
     }
 
     .service-panel {
@@ -579,7 +600,7 @@
 
     .service-panel-inner p {
       padding: 0 0 1.25rem;
-      color: var(--ink-soft);
+      color: var(--ink);
       max-width: 36rem;
     }
 
@@ -611,11 +632,12 @@
       font-family: var(--font-display);
       font-size: 1.35rem;
       margin: 0.35rem 0 0.75rem;
+      color: var(--ink);
     }
 
     .service-aside p {
-      color: var(--ink-soft);
-      font-size: 0.98rem;
+      color: var(--ink);
+      font-size: 1rem;
     }
 
     .service-aside ul {
@@ -625,8 +647,8 @@
     }
 
     .service-aside li {
-      font-size: 0.9rem;
-      color: var(--muted);
+      font-size: 0.95rem;
+      color: var(--ink-soft);
       padding-left: 0.9rem;
       position: relative;
     }
@@ -657,10 +679,10 @@
     .filter-btn {
       min-height: 40px;
       padding: 0.45rem 0.95rem;
-      border: 1px solid rgba(243, 238, 230, 0.22);
+      border: 1px solid rgba(255, 248, 234, 0.4);
       border-radius: var(--radius);
-      color: rgba(243, 238, 230, 0.78);
-      font-size: 0.72rem;
+      color: #fff8ea;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -671,6 +693,7 @@
     .filter-btn:focus-visible {
       border-color: var(--yellow);
       color: #fff;
+      background: rgba(255, 208, 0, 0.12);
     }
 
     .filter-btn.is-active {
@@ -734,7 +757,7 @@
     }
 
     .projects-empty {
-      color: rgba(243, 238, 230, 0.65);
+      color: #e8dfd0;
       grid-column: 1 / -1;
       padding: 2rem 0;
     }
@@ -810,9 +833,9 @@
 
     .contact-label {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--yellow-deep);
       margin-bottom: 0.25rem;
@@ -837,25 +860,27 @@
 
     .contact-note {
       margin-top: 1.75rem;
-      color: var(--muted);
-      max-width: 32rem;
+      color: var(--ink-soft);
+      max-width: 36rem;
+      font-size: 1.02rem;
     }
 
     .contact-cta {
       padding: 1.75rem;
       background: var(--ink);
-      color: var(--paper);
+      color: #fff8ea;
       border-radius: var(--radius);
     }
 
     .contact-cta h3 {
       font-family: var(--font-display);
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       margin-bottom: 0.65rem;
+      color: #fffaf0;
     }
 
     .contact-cta p {
-      color: rgba(243, 238, 230, 0.75);
+      color: #ebe2d3;
       margin-bottom: 1.25rem;
     }
 
@@ -869,9 +894,9 @@
     .site-footer {
       border-top: 1px solid var(--line);
       background: #171512;
-      color: rgba(243, 238, 230, 0.72);
+      color: #e4dccf;
       padding: 1.5rem 0;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
     }
 
     .footer-inner {
@@ -904,10 +929,7 @@
         transform: none;
       }
 
-      .hero-enter .hero-brand,
-      .hero-enter .hero-headline,
-      .hero-enter .hero-lede,
-      .hero-enter .hero-actions,
+      .hero-enter .hero-content,
       .hero-enter .hero-media img {
         opacity: 1;
         transform: none;
@@ -957,17 +979,20 @@
         fetchpriority="high"
       >
     </div>
-    <div class="container">
+    <div class="container hero-shell">
       <div class="hero-content">
         <p class="hero-brand">Costruzioni <em>Di Taranto</em></p>
-        <h1 class="hero-headline">Opere pubbliche a regola d’arte.</h1>
+        <h1 class="hero-headline">Strade, parchi e infrastrutture a regola d’arte.</h1>
         <p class="hero-lede">
-          Strade, parchi e infrastrutture con un unico referente — dalla progettazione all’esecuzione, in Provincia di Taranto e aree limitrofe.
+          Costruzioni Di Taranto srl realizza interventi completi di bitumatura, parchi pubblici,
+          ponti, sgombero neve, manutenzione del verde e ristrutturazioni. Da oltre 30 anni opera nel settore delle opere
+          pubbliche come unico referente per il tuo cantiere, dalla progettazione all’esecuzione.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contatti">Contattaci</a>
           <a class="btn btn-ghost" href="#realizzazioni">Vedi le realizzazioni</a>
         </div>
+        <p class="hero-secondary">Provincia di Taranto e aree limitrofe</p>
       </div>
     </div>
   </section>
@@ -976,19 +1001,21 @@
     <div class="container azienda-grid">
       <div class="azienda-copy reveal">
         <p class="section-kicker">Azienda</p>
-        <h2 class="section-title">Impresa di cantiere, non di brochure.</h2>
+        <h2 class="section-title">Costruzioni Di Taranto srl</h2>
         <p>
-          Siamo specializzati in lavori stradali, parchi e aree verdi, opere infrastrutturali e ristrutturazioni.
-          Gestiamo commesse pubbliche e private con personale qualificato e mezzi di proprietà.
+          Siamo un’impresa specializzata in lavori stradali, realizzazione di parchi e aree verdi,
+          opere infrastrutturali e ristrutturazioni. Gestiamo commesse pubbliche e private con
+          personale qualificato e mezzi di proprietà.
         </p>
         <p>
-          Da oltre 30 anni affrontiamo interventi complessi garantendo qualità, sicurezza e tempi certi di consegna.
+          Da oltre 30 anni operiamo nel settore delle opere pubbliche affrontando interventi
+          complessi e garantendo qualità, sicurezza e tempi certi di consegna.
         </p>
         <ul class="azienda-points">
-          <li>Squadre dedicate per strade, parchi, verde, ristrutturazioni ed emergenze neve.</li>
+          <li>Squadre operative dedicate per strade, parchi, verde, ristrutturazioni ed emergenze neve.</li>
           <li>Parco mezzi completo: frese, vibrofinitrici, rulli, pale, camion e attrezzature.</li>
-          <li>Rispetto delle normative tecniche e degli standard di sicurezza più elevati.</li>
-          <li>Presidio del territorio con interventi programmati e d’urgenza.</li>
+          <li>Rispetto delle normative tecniche e dei più elevati standard di sicurezza.</li>
+          <li>Presidio costante del territorio con interventi programmati e d’urgenza.</li>
         </ul>
       </div>
       <figure class="azienda-photo reveal">
@@ -1006,10 +1033,10 @@
   <section class="section" id="servizi">
     <div class="container">
       <div class="reveal">
-        <p class="section-kicker">Servizi</p>
-        <h2 class="section-title">Un appalto, un referente.</h2>
+        <p class="section-kicker">Cosa facciamo</p>
+        <h2 class="section-title">Servizi principali</h2>
         <p class="section-lede">
-          Bitumatura, parchi, ponti, neve e ristrutturazioni: interventi completi con direzione tecnica interna.
+          Bitumatura, parchi, ponti, neve e ristrutturazioni in un unico appalto con un solo referente.
         </p>
       </div>
 
@@ -1025,7 +1052,6 @@
               <div class="service-panel-inner">
                 <p>
                   Realizzazione e rifacimento di pavimentazioni stradali, marciapiedi, piste ciclabili e parcheggi.
-                  Gestiamo fresatura, sottofondi, binder e tappeto d’usura.
                 </p>
               </div>
             </div>
@@ -1040,8 +1066,7 @@
             <div class="service-panel">
               <div class="service-panel-inner">
                 <p>
-                  Progettazione e realizzazione di parchi urbani, aree gioco, percorsi pedonali e ciclabili,
-                  con attenzione ad arredi, illuminazione e inserimento paesaggistico.
+                  Progettazione e realizzazione di parchi urbani, aree gioco, percorsi pedonali e ciclabili.
                 </p>
               </div>
             </div>
@@ -1056,8 +1081,7 @@
             <div class="service-panel">
               <div class="service-panel-inner">
                 <p>
-                  Manutenzione, adeguamento e realizzazione di ponti, sottopassi e opere strutturali
-                  con soluzioni tecniche performanti e materiali certificati.
+                  Manutenzione e adeguamento di ponti, sottopassi e opere strutturali con soluzioni tecniche avanzate.
                 </p>
               </div>
             </div>
@@ -1072,8 +1096,7 @@
             <div class="service-panel">
               <div class="service-panel-inner">
                 <p>
-                  Mezzi dedicati per sgombero, carico e trasporto neve, con ripristino rapido della viabilità
-                  in caso di eventi atmosferici eccezionali.
+                  Mezzi dedicati per lo sgombero neve e il ripristino rapido della viabilità in caso di eventi atmosferici.
                 </p>
               </div>
             </div>
@@ -1088,8 +1111,7 @@
             <div class="service-panel">
               <div class="service-panel-inner">
                 <p>
-                  Sfalcio programmato, pulizia banchine e manutenzione di aree verdi pubbliche e pertinenze stradali,
-                  con squadre e mezzi dedicati.
+                  Interventi programmati per sfalcio, pulizia aree verdi e mantenimento di spazi pubblici e pertinenze.
                 </p>
               </div>
             </div>
@@ -1104,8 +1126,7 @@
             <div class="service-panel">
               <div class="service-panel-inner">
                 <p>
-                  Interventi su edifici pubblici e privati, recupero di immobili storici e adeguamenti funzionali
-                  di spazi interni ed esterni.
+                  Interventi su edifici pubblici e privati, recupero di immobili storici e adeguamenti funzionali.
                 </p>
               </div>
             </div>
@@ -1113,16 +1134,17 @@
         </div>
 
         <aside class="service-aside" id="serviceAside" aria-live="polite">
-          <p class="section-kicker">Dettaglio</p>
+          <p class="section-kicker">Dettaglio servizio</p>
           <h3 id="serviceDetailTitle">Bitumatura e asfaltature</h3>
           <p id="serviceDetailText">
-            Realizzazione e rifacimento di pavimentazioni stradali, marciapiedi, piste ciclabili e parcheggi.
-            Garantiamo qualità del manto e corretta regimazione delle acque.
+            Realizzazione e rifacimento di pavimentazioni stradali, marciapiedi, piste ciclabili e
+            parcheggi. Gestiamo tutte le fasi: fresatura, sottofondi, binder e tappeto d’usura,
+            garantendo qualità del manto e corretta regimazione delle acque.
           </p>
           <ul>
             <li>Sopralluogo tecnico in sito</li>
             <li>Proposta d’intervento e cronoprogramma</li>
-            <li>Esecuzione con direzione tecnica interna</li>
+            <li>Esecuzione lavori con direzione tecnica interna</li>
             <li>Consegna e assistenza post-intervento</li>
           </ul>
         </aside>
@@ -1133,10 +1155,10 @@
   <section class="section section-dark" id="realizzazioni">
     <div class="container">
       <div class="reveal">
-        <p class="section-kicker">Realizzazioni</p>
-        <h2 class="section-title">Cantieri sul territorio.</h2>
+        <p class="section-kicker">Cantieri</p>
+        <h2 class="section-title">Alcune nostre realizzazioni</h2>
         <p class="section-lede">
-          Una selezione di lavori eseguiti: restauri, strade, parchi, neve e manutenzione del verde.
+          Alcuni dei cantieri seguiti negli anni.
         </p>
       </div>
 
@@ -1149,9 +1171,9 @@
     <div class="container">
       <div class="reveal">
         <p class="section-kicker">Contatti</p>
-        <h2 class="section-title">Parliamone di persona.</h2>
+        <h2 class="section-title">Richiedi informazioni o un sopralluogo</h2>
         <p class="section-lede">
-          Scrivici o chiamaci per informazioni, sopralluoghi e preventivi. Indica eventuali riferimenti a bandi o capitolati.
+          Contattaci direttamente tramite i riferimenti qui sotto per informazioni, sopralluoghi e preventivi.
         </p>
       </div>
 
@@ -1181,14 +1203,14 @@
             </li>
           </ul>
           <p class="contact-note">
-            Disponibili per sopralluoghi tecnici e preventivi dettagliati su opere pubbliche e private.
+            Puoi indicare eventuali riferimenti a bandi, gare o capitolati. Siamo disponibili per sopralluoghi tecnici e preventivi dettagliati.
           </p>
         </div>
 
         <aside class="contact-cta">
-          <h3>Hai un cantiere da valutare?</h3>
-          <p>Un contatto diretto è il modo più rapido per avviare un confronto tecnico.</p>
-          <a class="btn btn-primary" href="tel:+390998213638">Chiama ora</a>
+          <h3>Contattaci</h3>
+          <p>Contattaci direttamente tramite i riferimenti qui sotto per informazioni, sopralluoghi e preventivi.</p>
+          <a class="btn btn-primary" href="tel:+390998213638">+39 099 821 3638</a>
         </aside>
       </div>
     </div>
@@ -1197,8 +1219,8 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p><span class="footer-brand">Costruzioni Di Taranto srl</span></p>
-    <p>P.IVA / CF: 02798280737 · Tutti i diritti riservati.</p>
+    <p><span class="footer-brand">COSTRUZIONI DI TARANTO srl</span></p>
+    <p>P.IVA / CF: 02798280737 - Tutti i diritti riservati.</p>
   </div>
 </footer>
 
@@ -1280,23 +1302,23 @@
     var serviceDetails = {
       bitumatura: {
         title: 'Bitumatura e asfaltature',
-        text: 'Realizzazione e rifacimento di pavimentazioni stradali, marciapiedi, piste ciclabili e parcheggi. Garantiamo qualità del manto, corretta regimazione delle acque e durabilità della viabilità.'
+        text: 'Realizzazione e rifacimento di pavimentazioni stradali, marciapiedi, piste ciclabili e parcheggi. Gestiamo fresatura, preparazione dei sottofondi, binder e tappeto d’usura, garantendo durabilità e sicurezza della viabilità.'
       },
       parchi: {
         title: 'Parchi pubblici e aree verdi',
-        text: 'Progettazione e realizzazione di parchi urbani, aree gioco e percorsi pedonali e ciclabili, con attenzione ad arredi, illuminazione e inserimento paesaggistico.'
+        text: 'Progettazione e realizzazione di parchi urbani, aree gioco, percorsi pedonali e ciclabili, con attenzione a arredi, illuminazione e inserimento paesaggistico, per spazi pubblici funzionali e fruibili.'
       },
       ponti: {
         title: 'Ponti e opere d’arte',
-        text: 'Manutenzione, adeguamento e realizzazione di ponti, sottopassi e opere d’arte con soluzioni tecniche performanti e materiali certificati, nel rispetto delle normative vigenti.'
+        text: 'Manutenzione, adeguamento e realizzazione di ponti, sottopassi e opere d’arte, con soluzioni tecniche performanti e materiali certificati, nel rispetto delle normative vigenti.'
       },
       neve: {
         title: 'Sgombero neve e emergenze',
-        text: 'Mezzi dedicati per sgombero, carico e trasporto neve, con interventi rapidi in caso di eventi atmosferici eccezionali e ripristino della viabilità in tempi brevi.'
+        text: 'Mezzi dedicati per lo sgombero neve, il carico e il trasporto, con interventi rapidi in caso di eventi atmosferici eccezionali e ripristino della viabilità in tempi brevi.'
       },
       'taglio-erba': {
         title: 'Taglio erba e manutenzione del verde',
-        text: 'Servizi programmati di sfalcio, pulizia banchine e manutenzione di aree verdi pubbliche e pertinenze stradali, con squadre operative dedicate e mezzi idonei.'
+        text: 'Servizi programmati di sfalcio, pulizia banchine, manutenzione di aree verdi pubbliche e pertinenze stradali, con squadre operative dedicate e mezzi idonei.'
       },
       ristrutturazioni: {
         title: 'Ristrutturazioni e recupero edilizio',
