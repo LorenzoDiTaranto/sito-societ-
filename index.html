@@ -1,1302 +1,1463 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <link rel="apple-touch-icon" href="Immagini/favicon.png"> 
   <meta charset="UTF-8">
-  <title>Costruzioni Di Taranto srl</title>
-  <link rel="icon" type="image/png" href="Immagini/favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Costruzioni Di Taranto srl - oltre 30 anni di esperienza in opere pubbliche: bitumatura, parchi, ponti, sgombero neve e ristrutturazioni.">
+  <title>Costruzioni Di Taranto srl — Opere pubbliche</title>
+  <meta name="description" content="Costruzioni Di Taranto srl — oltre 30 anni di esperienza in opere pubbliche: bitumatura, parchi, ponti, sgombero neve e ristrutturazioni in Provincia di Taranto.">
+  <link rel="canonical" href="https://www.costruzioniditarantosrl.it/">
+  <link rel="icon" type="image/png" href="Immagini/favicon.png">
+  <link rel="apple-touch-icon" href="Immagini/favicon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:url" content="https://www.costruzioniditarantosrl.it/">
+  <meta property="og:title" content="Costruzioni Di Taranto srl — Opere pubbliche">
+  <meta property="og:description" content="Oltre 30 anni di opere pubbliche: strade, parchi, ponti, sgombero neve e ristrutturazioni. Sede a Laterza (TA).">
+  <meta property="og:image" content="https://www.costruzioniditarantosrl.it/Immagini/Strade/Lavori_Stradali%20(3).PNG">
+  <meta property="og:site_name" content="Costruzioni Di Taranto srl">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Costruzioni Di Taranto srl — Opere pubbliche">
+  <meta name="twitter:description" content="Oltre 30 anni di opere pubbliche in Provincia di Taranto e aree limitrofe.">
+  <meta name="twitter:image" content="https://www.costruzioniditarantosrl.it/Immagini/Strade/Lavori_Stradali%20(3).PNG">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --primary: #ffd000;
-      --primary-dark: #9f7300;
-      --secondary: #d00010;
-      --secondary-dark: #95000b;
-      --bg: #f6f0e4;
-      --bg-soft: #fdf8ef;
-      --text: #252220;
-      --muted: #6b6156;
-      --card-bg: #fffdf8;
-      --card-bg-soft: #f7f0e1;
-      --border: #eadcc0;
-      --brand-dark: #252220;
-      --brand-dark-soft: #4d443c;
-      --brand-dark-deep: #241f1b;
-      --shadow: rgba(37,34,32,0.14);
+      --ink: #1c1a17;
+      --ink-soft: #3a3530;
+      --muted: #6b635a;
+      --paper: #f3eee6;
+      --paper-deep: #ebe4d8;
+      --yellow: #ffd000;
+      --yellow-deep: #c9a400;
+      --red: #c8102e;
+      --line: rgba(28, 26, 23, 0.12);
+      --line-strong: rgba(28, 26, 23, 0.22);
+      --header-h: 72px;
+      --radius: 6px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max: 1120px;
+      --font-display: "Fraunces", "Times New Roman", serif;
+      --font-body: "Manrope", system-ui, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 12px);
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background: radial-gradient(circle at top, rgba(255,208,0,0.1), transparent 26%), var(--bg);
-      line-height: 1.5;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 50% at 100% 0%, rgba(255, 208, 0, 0.06), transparent 50%),
+        var(--paper);
+      line-height: 1.55;
+      font-size: 1.05rem;
+      -webkit-font-smoothing: antialiased;
     }
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    img { max-width: 100%; display: block; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    ul { list-style: none; }
 
     .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 16px;
+      width: min(100% - 2rem, var(--max));
+      margin-inline: auto;
     }
 
-    section {
-      padding: 78px 0;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
-    h1, h2, h3 {
-      font-weight: 600;
-      letter-spacing: 0.03em;
+    /* ——— Header ——— */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: var(--header-h);
+      background: rgba(243, 238, 230, 0.88);
+      border-bottom: none;
+      backdrop-filter: blur(12px);
+      transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
 
-    h2 {
-      font-size: 1.7rem;
-      margin-bottom: 16px;
-      color: var(--brand-dark);
+    .site-header.is-scrolled {
+      background: rgba(243, 238, 230, 0.96);
+      box-shadow: 0 1px 0 var(--line), 0 8px 24px rgba(28, 26, 23, 0.06);
     }
 
-    p {
-      margin-bottom: 10px;
+    .site-header.is-over-hero:not(.is-scrolled) {
+      background: linear-gradient(180deg, rgba(28, 26, 23, 0.78) 0%, rgba(28, 26, 23, 0.35) 72%, transparent 100%);
+      backdrop-filter: none;
     }
 
-    .muted-title {
-      font-size: 0.8rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
+    .site-header.is-over-hero:not(.is-scrolled) .brand-link {
+      background: rgba(243, 238, 230, 0.94);
+      padding: 0.3rem 0.55rem;
+      border-radius: var(--radius);
     }
 
-    .hidden {
-      display: none !important;
-    }
-
-    /* HEADER */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255,253,248,0.92);
-      border-bottom: 1px solid rgba(234,220,192,0.9);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 10px 28px rgba(37,34,32,0.06);
+    .site-header.is-over-hero:not(.is-scrolled) .nav-link,
+    .site-header.is-over-hero:not(.is-scrolled) .nav-toggle {
+      color: #f7f2ea;
     }
 
     .header-inner {
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      padding: 12px 16px;
+      gap: 1.5rem;
     }
 
-    .header-left {
+    .brand-link {
       display: flex;
       align-items: center;
-      gap: 0;
-      cursor: pointer;
       min-width: 0;
     }
 
-    .logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      min-width: 0;
-    }
-
-    .logo-wrap img {
-      height: clamp(44px, 5vw, 58px);
+    .brand-link img {
+      height: clamp(40px, 4.5vw, 52px);
       width: auto;
-      max-width: min(50vw, 250px);
+      max-width: min(48vw, 220px);
       object-fit: contain;
     }
 
-    .logo-text {
-      display: none;
-    }
-
-    .logo-text span:first-child {
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--primary-dark);
-      font-size: 0.85rem;
-    }
-
-    .logo-text span:last-child {
-      color: var(--muted);
-    }
-
-    nav {
-      position: relative;
-    }
-
-    nav ul {
-      list-style: none;
+    .site-nav ul {
       display: flex;
-      gap: 18px;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      font-weight: 600;
+      gap: 1.75rem;
+      align-items: center;
     }
 
-    nav a {
+    .nav-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
       position: relative;
-      padding-bottom: 4px;
-      color: var(--brand-dark-soft);
+      padding-block: 0.35rem;
       transition: color 0.2s ease;
     }
 
-    nav a::after {
+    .nav-link::after {
       content: "";
       position: absolute;
       left: 0;
       bottom: 0;
-      height: 2px;
       width: 0;
-      background: var(--primary);
-      transition: width 0.2s ease;
+      height: 2px;
+      background: var(--yellow);
+      transition: width 0.25s var(--ease);
     }
 
-    nav a:hover {
-      color: var(--secondary);
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--ink);
     }
 
-    nav a:hover::after {
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
       width: 100%;
     }
 
     .nav-toggle {
       display: none;
-      flex-direction: column;
-      gap: 4px;
-      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      color: var(--ink);
     }
 
-    .nav-toggle span {
+    .nav-toggle-bars {
+      display: block;
       width: 22px;
       height: 2px;
-      border-radius: 999px;
-      background: var(--brand-dark);
+      background: currentColor;
+      position: relative;
+    }
+
+    .nav-toggle-bars::before,
+    .nav-toggle-bars::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .nav-toggle-bars::before { top: -7px; }
+    .nav-toggle-bars::after { top: 7px; }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars {
+      background: transparent;
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
+      top: 0;
+      transform: rotate(-45deg);
     }
 
     @media (max-width: 768px) {
-      .header-inner {
-        padding: 10px 16px;
-      }
+      .nav-toggle { display: grid; }
 
-      .logo-wrap img {
-        max-width: min(62vw, 230px);
-      }
-
-      nav ul {
+      .site-nav ul {
         position: absolute;
-        top: calc(100% + 8px);
-        right: 0;
-        background: var(--card-bg);
-        padding: 12px 14px;
-        border-radius: 14px;
-        border: 1px solid var(--border);
-        box-shadow: 0 18px 38px rgba(37,34,32,0.16);
+        top: calc(100% + 0.5rem);
+        right: 1rem;
         flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        min-width: 220px;
+        padding: 0.5rem;
+        background: var(--paper);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        box-shadow: 0 18px 40px rgba(28, 26, 23, 0.14);
         display: none;
       }
 
-      nav ul.open {
-        display: flex;
+      .site-nav ul.is-open { display: flex; }
+
+      .nav-link {
+        display: block;
+        padding: 0.85rem 1rem;
+        letter-spacing: 0.1em;
       }
 
-      .nav-toggle {
-        display: flex;
+      .site-header.is-over-hero:not(.is-scrolled) .site-nav ul {
+        background: rgba(28, 26, 23, 0.96);
+        border-color: rgba(255, 208, 0, 0.2);
+      }
+
+      .site-header.is-over-hero:not(.is-scrolled) .site-nav ul .nav-link {
+        color: #f3eee6;
       }
     }
 
-    /* HERO */
-
+    /* ——— Hero ——— */
     .hero {
-      background:
-        radial-gradient(circle at 0% 0%, rgba(255,208,0,0.26), transparent 34%),
-        radial-gradient(circle at 86% 16%, rgba(208,0,16,0.16), transparent 28%),
-        linear-gradient(135deg, #5b4c40 0%, #372d26 54%, #241d18 100%);
-      color: #fbf5ea;
-      padding: 88px 0 74px;
-      border-bottom: 1px solid rgba(255,208,0,0.18);
-    }
-
-    .hero-grid {
+      position: relative;
+      min-height: 100svh;
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: 40px;
-      align-items: center;
+      align-items: end;
+      color: #f7f2ea;
+      overflow: hidden;
     }
 
-    @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-frame {
-        justify-content: center;
-      }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255,248,224,0.08);
-      border: 1px solid rgba(255,208,0,0.28);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      margin-bottom: 12px;
-      color: #fff3ce;
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.04);
+      will-change: transform;
     }
 
-    .pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--secondary);
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(28, 26, 23, 0.45) 0%, rgba(28, 26, 23, 0.28) 38%, rgba(28, 26, 23, 0.82) 100%),
+        linear-gradient(90deg, rgba(28, 26, 23, 0.55) 0%, transparent 55%);
     }
 
-    .hero-title {
-      font-size: 2.3rem;
-      margin-bottom: 14px;
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: calc(var(--header-h) + 3rem) 0 4.5rem;
+      max-width: 38rem;
     }
 
-    .hero-subtitle {
-      font-size: 0.95rem;
-      color: #f0e5d4;
-      max-width: 520px;
-      margin-bottom: 16px;
+    .hero-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.4rem, 6.2vw, 4.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.1rem;
+      text-wrap: balance;
     }
 
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-      font-size: 0.7rem;
+    .hero-brand em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--yellow);
     }
 
-    .hero-tag {
-      border-radius: 999px;
-      border: 1px solid rgba(255,208,0,0.28);
-      padding: 7px 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      background: rgba(255,248,224,0.06);
-      color: #fbf5ea;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    .hero-headline {
+      font-family: var(--font-display);
+      font-weight: 550;
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+      color: #fff8e8;
+      text-wrap: balance;
     }
 
-    .hero-tag:hover {
-      background: rgba(255,208,0,0.12);
-      border-color: rgba(255,208,0,0.7);
-      transform: translateY(-1px);
+    .hero-lede {
+      font-size: 1.02rem;
+      color: rgba(247, 242, 234, 0.88);
+      max-width: 34rem;
+      margin-bottom: 1.75rem;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.8rem;
+      gap: 0.75rem;
     }
 
     .btn {
-      border-radius: 999px;
-      padding: 9px 18px;
-      border: none;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      font-size: 0.75rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      white-space: nowrap;
+      min-height: 48px;
+      padding: 0.7rem 1.35rem;
+      border-radius: var(--radius);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 3px;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #ec2f24, var(--secondary));
-      color: #ffffff;
-      box-shadow: 0 16px 34px rgba(208,0,16,0.26);
+      background: var(--yellow);
+      color: var(--ink);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, #d82218, var(--secondary-dark));
+      background: #ffe14a;
       transform: translateY(-1px);
-      box-shadow: 0 20px 40px rgba(208,0,16,0.3);
     }
 
-    .btn-outline {
-      border: 1px solid rgba(255,208,0,0.36);
-      color: #fff3ce;
-      background: transparent;
+    .btn-ghost {
+      border: 1px solid rgba(247, 242, 234, 0.45);
+      color: #f7f2ea;
+      background: rgba(28, 26, 23, 0.25);
     }
 
-    .btn-outline:hover {
-      background: rgba(255,208,0,0.12);
+    .btn-ghost:hover {
+      border-color: var(--yellow);
+      background: rgba(255, 208, 0, 0.12);
     }
 
-    .hero-secondary {
-      margin-top: 10px;
-      font-size: 0.7rem;
-      text-transform: uppercase;
+    .btn-ink {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-ink:hover {
+      background: #2c2924;
+      transform: translateY(-1px);
+    }
+
+    .hero-enter .hero-brand,
+    .hero-enter .hero-headline,
+    .hero-enter .hero-lede,
+    .hero-enter .hero-actions {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroRise 0.85s var(--ease) forwards;
+    }
+
+    .hero-enter .hero-headline { animation-delay: 0.12s; }
+    .hero-enter .hero-lede { animation-delay: 0.22s; }
+    .hero-enter .hero-actions { animation-delay: 0.34s; }
+
+    .hero-enter .hero-media img {
+      animation: heroZoom 1.4s var(--ease) forwards;
+    }
+
+    @keyframes heroRise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.08); }
+      to { transform: scale(1.04); }
+    }
+
+    /* ——— Sections ——— */
+    .section {
+      padding: clamp(4rem, 8vw, 6.5rem) 0;
+    }
+
+    .section-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
       letter-spacing: 0.18em;
-      color: #eadcc0;
+      text-transform: uppercase;
+      color: var(--yellow-deep);
+      margin-bottom: 0.65rem;
     }
 
-    .hero-frame {
-      position: relative;
-      display: flex;
-      justify-content: flex-end;
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 650;
+      font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+      text-wrap: balance;
     }
 
-    .hero-glow {
-      position: absolute;
-      inset: -14px;
-      border-radius: 22px;
-      background: radial-gradient(circle at 8% 0, rgba(255,208,0,0.28), transparent 58%),
-                  radial-gradient(circle at 92% 100%, rgba(208,0,16,0.2), transparent 52%);
-      filter: blur(10px);
-      opacity: 0.58;
-      z-index: -1;
+    .section-lede {
+      color: var(--muted);
+      max-width: 38rem;
+      margin-bottom: 2.25rem;
     }
 
-    .hero-window {
-      width: min(100%, 455px);
-      margin-left: auto;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(255,208,0,0.24);
-      background: linear-gradient(180deg, rgba(60,52,45,0.96), rgba(39,33,28,0.98));
-      box-shadow: 0 20px 48px rgba(0,0,0,0.42);
+    .section-dark {
+      background: var(--ink);
+      color: var(--paper);
     }
 
-    .hero-window-header {
-      height: 34px;
-      border-bottom: 1px solid rgba(255,208,0,0.14);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      font-size: 0.64rem;
-      background: rgba(55,46,39,0.96);
-      color: #f0dfbd;
+    .section-dark .section-kicker { color: var(--yellow); }
+    .section-dark .section-lede { color: rgba(243, 238, 230, 0.72); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
     }
 
-    .hero-dots {
-      display: inline-flex;
-      gap: 4px;
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .hero-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-    }
-
-    .hero-dot.red { background: var(--secondary); }
-    .hero-dot.yellow { background: var(--primary); }
-    .hero-dot.green { background: #5f564d; }
-
-    .hero-image {
-      aspect-ratio: 1 / 1;
-      background-image: url("Immagini/Strade/Strada_SP13.PNG");
-      background-size: cover;
-      background-position: center;
-      background-color: #3a312b;
-    }
-
-    #realizzazioni,
-    #contatti {
-      background: linear-gradient(180deg, rgba(255,255,255,0.38), rgba(253,248,239,0.95));
-    }
-
-    /* AZIENDA */
-
-    .two-col {
+    /* ——— Azienda ——— */
+    .azienda-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      gap: 40px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(2rem, 5vw, 4rem);
       align-items: center;
+    }
+
+    .azienda-copy p + p { margin-top: 1rem; }
+
+    .azienda-points {
+      margin-top: 1.75rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .azienda-points li {
+      display: grid;
+      grid-template-columns: 10px 1fr;
+      gap: 0.85rem;
+      align-items: start;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+
+    .azienda-points li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin-top: 0.45rem;
+      background: var(--yellow);
+      border-radius: 1px;
+    }
+
+    .azienda-photo {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      aspect-ratio: 4 / 5;
+      background: var(--ink);
+    }
+
+    .azienda-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     @media (max-width: 900px) {
-      .two-col {
-        grid-template-columns: 1fr;
-      }
+      .azienda-grid { grid-template-columns: 1fr; }
+      .azienda-photo { aspect-ratio: 16 / 10; max-height: 420px; }
     }
 
-    .key-points {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--brand-dark-soft);
-    }
-
-    @media (max-width: 700px) {
-      .key-points {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .key-point {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .key-bullet {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--primary-dark);
-      margin-top: 6px;
-    }
-
-    .image-frame {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(255,208,0,0.22);
-      box-shadow: 0 22px 44px rgba(37,34,32,0.22);
-      background: var(--brand-dark-deep);
-    }
-
-    .image-frame::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 0% 0%, rgba(255,208,0,0.24), transparent 58%),
-        radial-gradient(circle at 100% 100%, rgba(208,0,16,0.14), transparent 52%);
-      opacity: 0.6;
-      pointer-events: none;
-    }
-
-    .image-frame-inner {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background-image: url("Immagini/Parchi/Sede_operativa.PNG");
-      background-size: cover;
-      background-position: center;
-    }
-
-    /* SERVIZI */
-
+    /* ——— Servizi ——— */
     .services-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: 18px;
-      align-items: stretch;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: start;
+    }
+
+    .service-list {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .service-item {
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .service-trigger {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: baseline;
+      text-align: left;
+      padding: 1.15rem 0;
+      transition: color 0.2s ease;
+    }
+
+    .service-trigger:hover,
+    .service-item.is-open .service-trigger {
+      color: var(--ink);
+    }
+
+    .service-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2vw, 1.45rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .service-meta {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .service-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s var(--ease);
+    }
+
+    .service-item.is-open .service-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .service-panel-inner {
+      overflow: hidden;
+    }
+
+    .service-panel-inner p {
+      padding: 0 0 1.25rem;
+      color: var(--ink-soft);
+      max-width: 36rem;
+    }
+
+    .service-underline {
+      display: block;
+      height: 2px;
+      width: 0;
+      background: var(--yellow);
+      transition: width 0.35s var(--ease);
+      margin-top: -2px;
+    }
+
+    .service-item.is-open .service-underline,
+    .service-trigger:hover + .service-underline {
+      width: 100%;
+    }
+
+    .service-aside {
+      position: sticky;
+      top: calc(var(--header-h) + 1.25rem);
+      padding: 1.5rem;
+      background: var(--paper-deep);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      min-height: 220px;
+    }
+
+    .service-aside h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    .service-aside p {
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+
+    .service-aside ul {
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .service-aside li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-left: 0.9rem;
+      position: relative;
+    }
+
+    .service-aside li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      width: 5px;
+      height: 5px;
+      background: var(--yellow-deep);
     }
 
     @media (max-width: 900px) {
-      .services-layout {
-        grid-template-columns: 1fr;
-      }
+      .services-layout { grid-template-columns: 1fr; }
+      .service-aside { position: static; }
     }
 
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    @media (max-width: 700px) {
-      .services-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .service-card {
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: var(--card-bg);
-      padding: 12px 14px;
-      text-align: left;
-      cursor: pointer;
-      transition: box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
-      font-size: 0.9rem;
-    }
-
-    .service-card span.tag {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .service-card strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--brand-dark);
-    }
-
-    .service-card p {
-      font-size: 0.8rem;
-      color: var(--brand-dark-soft);
-      margin-bottom: 0;
-    }
-
-    .service-card:hover {
-      border-color: rgba(255,208,0,0.48);
-      background: #fff9ef;
-      box-shadow: 0 16px 30px rgba(37,34,32,0.08);
-      transform: translateY(-1px);
-    }
-
-    .service-card.active {
-      border-color: rgba(255,208,0,0.88);
-      background: linear-gradient(180deg, rgba(255,208,0,0.18), rgba(255,208,0,0.05));
-      box-shadow: 0 18px 32px rgba(255,208,0,0.18);
-      transform: translateY(-1px);
-    }
-
-    .service-detail {
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, var(--card-bg), var(--card-bg-soft));
-      padding: 16px 18px;
-      font-size: 0.9rem;
-      box-shadow: 0 14px 28px rgba(37,34,32,0.12);
-    }
-
-    .service-detail h3 {
-      font-size: 1.1rem;
-      margin-bottom: 6px;
-      color: var(--secondary);
-    }
-
-    .service-detail ul {
-      margin-top: 8px;
-      padding-left: 18px;
-      font-size: 0.8rem;
-      color: var(--brand-dark-soft);
-    }
-
-    /* REALIZZAZIONI */
-
+    /* ——— Realizzazioni ——— */
     .filter-bar {
-      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.7rem;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
     }
 
     .filter-btn {
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      padding: 5px 14px;
+      min-height: 40px;
+      padding: 0.45rem 0.95rem;
+      border: 1px solid rgba(243, 238, 230, 0.22);
+      border-radius: var(--radius);
+      color: rgba(243, 238, 230, 0.78);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.18em;
-      font-weight: 600;
-      background: var(--card-bg);
-      color: var(--brand-dark-soft);
-      cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    .filter-btn:hover {
-      border-color: rgba(255,208,0,0.55);
-      color: var(--brand-dark);
+    .filter-btn:hover,
+    .filter-btn:focus-visible {
+      border-color: var(--yellow);
+      color: #fff;
     }
 
-    .filter-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--brand-dark);
-      box-shadow: 0 14px 30px rgba(255,208,0,0.26);
+    .filter-btn.is-active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--ink);
     }
 
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    @media (max-width: 900px) {
-      .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 640px) {
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
     }
 
     .project-card {
       position: relative;
       overflow: hidden;
-      border-radius: 22px;
-      border: 1px solid var(--border);
-      background: var(--card-bg);
-      box-shadow: 0 18px 35px rgba(37,34,32,0.14);
-      min-height: 100%;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      border-radius: var(--radius);
+      background: #2a2621;
+      cursor: zoom-in;
+      opacity: 1;
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
     }
 
-    .project-image {
-      aspect-ratio: 4 / 3;
+    .project-card:nth-child(3n + 1) { aspect-ratio: 4 / 5; }
+    .project-card:nth-child(3n + 2) { aspect-ratio: 1 / 1; }
+    .project-card:nth-child(3n) { aspect-ratio: 5 / 4; }
+
+    .project-card img {
       width: 100%;
-      background-size: cover;
-      background-position: center;
-      transition: transform 0.3s ease;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease);
+    }
+
+    .project-card:hover img,
+    .project-card:focus-visible img {
+      transform: scale(1.04);
     }
 
     .project-card::after {
-      content: "";
+      content: attr(data-category);
       position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(37,34,32,0) 55%, rgba(37,34,32,0.16) 100%);
-      pointer-events: none;
-    }
-
-    .project-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255,208,0,0.58);
-      box-shadow: 0 24px 42px rgba(37,34,32,0.2);
-    }
-
-    .project-card:hover .project-image {
-      transform: scale(1.03);
-    }
-
-    .project-info {
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .project-title {
-      font-weight: 600;
-      color: var(--brand-dark);
-      margin-bottom: 2px;
-    }
-
-    .project-category {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--muted);
-    }
-
-    .project-badge {
-      border-radius: 999px;
-      background: var(--card-bg-soft);
-      padding: 3px 8px;
+      left: 0.75rem;
+      bottom: 0.75rem;
       font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--brand-dark-soft);
-      white-space: nowrap;
+      color: #fff;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    /* CONTATTI */
+    .project-card:hover::after,
+    .project-card:focus-visible::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-    .contact-layout {
+    .projects-empty {
+      color: rgba(243, 238, 230, 0.65);
+      grid-column: 1 / -1;
+      padding: 2rem 0;
+    }
+
+    @media (max-width: 900px) {
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-card:nth-child(n) { aspect-ratio: 4 / 3; }
+    }
+
+    @media (max-width: 560px) {
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
+      place-items: center;
+      padding: 1.25rem;
+      background: rgba(14, 12, 10, 0.88);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
 
-    .contact-card,
-    .contact-form {
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, var(--card-bg), var(--card-bg-soft));
-      padding: 18px 18px;
-      font-size: 0.88rem;
-      box-shadow: 0 12px 26px rgba(37,34,32,0.12);
-      width: 100%;
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: min(96vw, 1100px);
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transform: scale(0.98);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .lightbox.is-open img { transform: scale(1); }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
+      background: rgba(243, 238, 230, 0.12);
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .lightbox-close:hover { background: rgba(255, 208, 0, 0.25); }
+
+    /* ——— Contatti ——— */
+    .contact-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
     }
 
     .contact-list {
-      list-style: none;
-    }
-
-    .contact-list li {
-      margin-bottom: 12px;
+      display: grid;
+      gap: 1.35rem;
+      margin-top: 0.5rem;
     }
 
     .contact-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--primary-dark);
-      margin-bottom: 2px;
       display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--yellow-deep);
+      margin-bottom: 0.25rem;
     }
 
-    .contact-main {
-      color: var(--brand-dark);
+    .contact-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: rgba(28, 26, 23, 0.22);
+      text-underline-offset: 0.22em;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    a.contact-value:hover,
+    a.contact-value:focus-visible {
+      color: var(--red);
+      text-decoration-color: rgba(200, 16, 46, 0.45);
     }
 
     .contact-note {
-      font-size: 0.75rem;
+      margin-top: 1.75rem;
       color: var(--muted);
-      margin-top: 8px;
+      max-width: 32rem;
     }
 
-    .contact-form label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--muted);
-      display: block;
-      margin-bottom: 3px;
+    .contact-cta {
+      padding: 1.75rem;
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: var(--radius);
     }
 
-    .contact-form input,
-    .contact-form select,
-    .contact-form textarea {
-      width: 100%;
-      border-radius: 10px;
-      border: 1px solid rgba(159,115,0,0.22);
-      padding: 8px 10px;
-      font: inherit;
+    .contact-cta h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .contact-cta p {
+      color: rgba(243, 238, 230, 0.75);
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-cta .btn-primary { width: 100%; }
+
+    @media (max-width: 800px) {
+      .contact-block { grid-template-columns: 1fr; }
+    }
+
+    /* ——— Footer ——— */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: #171512;
+      color: rgba(243, 238, 230, 0.72);
+      padding: 1.5rem 0;
       font-size: 0.85rem;
-      background: #fffdfa;
     }
 
-    .contact-form textarea {
-      min-height: 90px;
-      resize: vertical;
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      justify-content: space-between;
+      align-items: baseline;
     }
 
-    .contact-form input:focus,
-    .contact-form select:focus,
-    .contact-form textarea:focus {
-      outline: none;
-      border-color: rgba(255,208,0,0.82);
-      box-shadow: 0 0 0 3px rgba(255,208,0,0.16);
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 650;
+      color: var(--yellow);
+      letter-spacing: 0.02em;
     }
 
-    .contact-form-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+    /* ——— Reduced motion ——— */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
 
-    @media (max-width: 640px) {
-      .contact-form-row {
-        grid-template-columns: 1fr;
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
-    }
 
-    .contact-form button {
-      margin-top: 6px;
-      width: 100%;
-    }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
 
-    .contact-privacy {
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+      .hero-enter .hero-brand,
+      .hero-enter .hero-headline,
+      .hero-enter .hero-lede,
+      .hero-enter .hero-actions,
+      .hero-enter .hero-media img {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
 
-    /* FOOTER */
-
-    footer {
-      border-top: 1px solid rgba(255,208,0,0.18);
-      background: linear-gradient(180deg, #433730 0%, #2a221d 100%);
-      padding: 18px 0;
-      font-size: 0.75rem;
-      color: #e0d2bc;
-      text-align: center;
-    }
-
-    footer span.brand {
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--primary);
+      .hero-media img { transform: none; }
     }
   </style>
 </head>
 <body>
 
-<header>
+<header class="site-header is-over-hero" id="siteHeader">
   <div class="container header-inner">
-    <div class="header-left" onclick="scrollToSection('home')">
-      <div class="logo-wrap">
-        <img src="Immagini/Logo.png" alt="Costruzioni Di Taranto srl - logo">
-      </div>
-      <div class="logo-text">
-        <span>COSTRUZIONI DI TARANTO srl</span>
-        <span>Opere stradali - parchi - ristrutturazioni</span>
-      </div>
-    </div>
-
-    <nav>
-      <div class="nav-toggle" id="navToggle">
-        <span></span><span></span><span></span>
-      </div>
+    <a class="brand-link" href="#home" aria-label="Costruzioni Di Taranto srl — Home">
+      <img src="Immagini/Logo.png" alt="Costruzioni Di Taranto srl">
+    </a>
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="navList"
+        aria-label="Apri menu"
+      >
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
       <ul id="navList">
-        <li><a href="#azienda">Azienda</a></li>
-        <li><a href="#servizi">Servizi</a></li>
-        <li><a href="#realizzazioni">Realizzazioni</a></li>
-        <li><a href="#contatti">Contatti</a></li>
+        <li><a class="nav-link" href="#azienda">Azienda</a></li>
+        <li><a class="nav-link" href="#servizi">Servizi</a></li>
+        <li><a class="nav-link" href="#realizzazioni">Realizzazioni</a></li>
+        <li><a class="nav-link" href="#contatti">Contatti</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main>
-
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="container hero-grid">
-      <div>
-        <div class="pill">
-          <span class="pill-dot"></span>
-          <span>Impresa di costruzioni stradali</span>
-        </div>
-        <h1 class="hero-title">Strade, parchi e infrastrutture a regola d'arte.</h1>
-        <p class="hero-subtitle">
-          Costruzioni Di Taranto srl realizza interventi completi di bitumatura, parchi pubblici,
-          ponti, sgombero neve, manutenzione del verde e ristrutturazioni. Da oltre 30 anni opera nel settore delle opere
-          pubbliche come unico referente per il tuo cantiere, dalla progettazione all'esecuzione.
+  <section class="hero hero-enter" id="home" aria-label="Introduzione">
+    <div class="hero-media" id="heroMedia" aria-hidden="true">
+      <img
+        src="Immagini/Strade/Lavori_Stradali%20(3).PNG"
+        alt=""
+        width="1920"
+        height="1080"
+        fetchpriority="high"
+      >
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-brand">Costruzioni <em>Di Taranto</em></p>
+        <h1 class="hero-headline">Opere pubbliche a regola d’arte.</h1>
+        <p class="hero-lede">
+          Strade, parchi e infrastrutture con un unico referente — dalla progettazione all’esecuzione, in Provincia di Taranto e aree limitrofe.
         </p>
-        <div class="hero-tags" id="heroCategoryButtons"></div>
         <div class="hero-actions">
-          <button class="btn btn-primary" onclick="scrollToSection('contatti')">Contattaci</button>
-          <button class="btn btn-outline" onclick="scrollToSection('realizzazioni')">Vedi le realizzazioni</button>
-        </div>
-        <div class="hero-secondary">Provincia di Taranto e aree limitrofe</div>
-      </div>
-
-      <div class="hero-frame">
-        <div class="hero-glow"></div>
-        <div class="hero-window">
-          <div class="hero-window-header">
-            <span>cantieri/strada-sp13</span>
-            <span class="hero-dots">
-              <span class="hero-dot red"></span>
-              <span class="hero-dot yellow"></span>
-              <span class="hero-dot green"></span>
-            </span>
-          </div>
-          <div class="hero-image" aria-label="Cantiere SP13, confronto prima e dopo"></div>
+          <a class="btn btn-primary" href="#contatti">Contattaci</a>
+          <a class="btn btn-ghost" href="#realizzazioni">Vedi le realizzazioni</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- AZIENDA -->
-  <section id="azienda">
-    <div class="container two-col">
-      <div>
-        <div class="muted-title">Azienda</div>
-        <h2>Costruzioni Di Taranto srl</h2>
+  <section class="section" id="azienda">
+    <div class="container azienda-grid">
+      <div class="azienda-copy reveal">
+        <p class="section-kicker">Azienda</p>
+        <h2 class="section-title">Impresa di cantiere, non di brochure.</h2>
         <p>
-          Siamo un'impresa specializzata in lavori stradali, realizzazione di parchi e aree verdi,
-          opere infrastrutturali e ristrutturazioni. Gestiamo commesse pubbliche e private con
-          personale qualificato e mezzi di proprieta.
+          Siamo specializzati in lavori stradali, parchi e aree verdi, opere infrastrutturali e ristrutturazioni.
+          Gestiamo commesse pubbliche e private con personale qualificato e mezzi di proprietà.
         </p>
         <p>
-          Da oltre 30 anni operiamo nel settore delle opere pubbliche affrontando interventi
-          complessi e garantendo qualita, sicurezza e tempi certi di consegna.
+          Da oltre 30 anni affrontiamo interventi complessi garantendo qualità, sicurezza e tempi certi di consegna.
         </p>
-        <div class="key-points">
-          <div class="key-point">
-            <div class="key-bullet"></div>
-            <div>Squadre operative dedicate per strade, parchi, verde, ristrutturazioni ed emergenze neve.</div>
-          </div>
-          <div class="key-point">
-            <div class="key-bullet"></div>
-            <div>Parco mezzi completo: frese, vibrofinitrici, rulli, pale, camion e attrezzature.</div>
-          </div>
-          <div class="key-point">
-            <div class="key-bullet"></div>
-            <div>Rispetto delle normative tecniche e dei piu elevati standard di sicurezza.</div>
-          </div>
-          <div class="key-point">
-            <div class="key-bullet"></div>
-            <div>Presidio costante del territorio con interventi programmati e d'urgenza.</div>
-          </div>
-        </div>
+        <ul class="azienda-points">
+          <li>Squadre dedicate per strade, parchi, verde, ristrutturazioni ed emergenze neve.</li>
+          <li>Parco mezzi completo: frese, vibrofinitrici, rulli, pale, camion e attrezzature.</li>
+          <li>Rispetto delle normative tecniche e degli standard di sicurezza più elevati.</li>
+          <li>Presidio del territorio con interventi programmati e d’urgenza.</li>
+        </ul>
       </div>
-
-      <div class="image-frame">
-        <div class="image-frame-inner"></div>
-      </div>
+      <figure class="azienda-photo reveal">
+        <img
+          src="Immagini/Parchi/Sede_operativa.PNG"
+          alt="Sede operativa Costruzioni Di Taranto a Laterza"
+          width="900"
+          height="1125"
+          loading="lazy"
+        >
+      </figure>
     </div>
   </section>
 
-  <!-- REALIZZAZIONI (FILTRABILE) - SPOSTATE PRIMA DEI SERVIZI -->
-  <section id="realizzazioni">
+  <section class="section" id="servizi">
     <div class="container">
-      <div class="muted-title">Cantieri</div>
-      <h2>Alcune nostre realizzazioni</h2>
-      <p>
-       Alcuni dei cantieri seguiti negli anni.
-      </p>
+      <div class="reveal">
+        <p class="section-kicker">Servizi</p>
+        <h2 class="section-title">Un appalto, un referente.</h2>
+        <p class="section-lede">
+          Bitumatura, parchi, ponti, neve e ristrutturazioni: interventi completi con direzione tecnica interna.
+        </p>
+      </div>
 
-      <div class="filter-bar" id="projectsFilters"></div>
-      <div class="projects-grid" id="projectsGrid"></div>
-    </div>
-  </section>
+      <div class="services-layout reveal">
+        <div class="service-list" id="serviceList" role="list">
+          <div class="service-item is-open" data-service="bitumatura" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="true">
+              <span class="service-name">Bitumatura e asfaltature</span>
+              <span class="service-meta">Strade e viabilità</span>
+            </button>
+            <span class="service-underline" aria-hidden="true"></span>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p>
+                  Realizzazione e rifacimento di pavimentazioni stradali, marciapiedi, piste ciclabili e parcheggi.
+                  Gestiamo fresatura, sottofondi, binder e tappeto d’usura.
+                </p>
+              </div>
+            </div>
+          </div>
 
-  <!-- SERVIZI (DINAMICO) -->
-  <section id="servizi">
-    <div class="container">
-      <div class="muted-title">Cosa facciamo</div>
-      <h2>Servizi principali</h2>
-      <p>
-        Bitumatura, parchi, ponti,
-        neve e ristrutturazioni in un unico appalto con un solo referente.
-      </p>
+          <div class="service-item" data-service="parchi" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false">
+              <span class="service-name">Parchi pubblici e aree verdi</span>
+              <span class="service-meta">Parchi e verde</span>
+            </button>
+            <span class="service-underline" aria-hidden="true"></span>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p>
+                  Progettazione e realizzazione di parchi urbani, aree gioco, percorsi pedonali e ciclabili,
+                  con attenzione ad arredi, illuminazione e inserimento paesaggistico.
+                </p>
+              </div>
+            </div>
+          </div>
 
-      <div class="services-layout">
-        <div class="services-grid" id="servicesGrid">
-          <button class="service-card active" data-service="bitumatura">
-            <span class="tag">Strade e viabilita</span>
-            <strong>Bitumatura e asfaltature</strong>
-            <p>Realizzazione e rifacimento di pavimentazioni stradali, marciapiedi, piste ciclabili e parcheggi.</p>
-          </button>
+          <div class="service-item" data-service="ponti" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false">
+              <span class="service-name">Ponti e opere d’arte</span>
+              <span class="service-meta">Infrastrutture</span>
+            </button>
+            <span class="service-underline" aria-hidden="true"></span>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p>
+                  Manutenzione, adeguamento e realizzazione di ponti, sottopassi e opere strutturali
+                  con soluzioni tecniche performanti e materiali certificati.
+                </p>
+              </div>
+            </div>
+          </div>
 
-          <button class="service-card" data-service="parchi">
-            <span class="tag">Parchi e verde</span>
-            <strong>Parchi pubblici e aree verdi</strong>
-            <p>Progettazione e realizzazione di parchi urbani, aree gioco, percorsi pedonali e ciclabili.</p>
-          </button>
+          <div class="service-item" data-service="neve" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false">
+              <span class="service-name">Sgombero neve e emergenze</span>
+              <span class="service-meta">Emergenze</span>
+            </button>
+            <span class="service-underline" aria-hidden="true"></span>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p>
+                  Mezzi dedicati per sgombero, carico e trasporto neve, con ripristino rapido della viabilità
+                  in caso di eventi atmosferici eccezionali.
+                </p>
+              </div>
+            </div>
+          </div>
 
-          <button class="service-card" data-service="ponti">
-            <span class="tag">Infrastrutture</span>
-            <strong>Ponti e opere d'arte</strong>
-            <p>Manutenzione e adeguamento di ponti, sottopassi e opere strutturali con soluzioni tecniche avanzate.</p>
-          </button>
+          <div class="service-item" data-service="taglio-erba" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false">
+              <span class="service-name">Taglio erba e manutenzione del verde</span>
+              <span class="service-meta">Verde pubblico</span>
+            </button>
+            <span class="service-underline" aria-hidden="true"></span>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p>
+                  Sfalcio programmato, pulizia banchine e manutenzione di aree verdi pubbliche e pertinenze stradali,
+                  con squadre e mezzi dedicati.
+                </p>
+              </div>
+            </div>
+          </div>
 
-          <button class="service-card" data-service="neve">
-            <span class="tag">Emergenze</span>
-            <strong>Sgombero neve e emergenze</strong>
-            <p>Mezzi dedicati per lo sgombero neve e il ripristino rapido della viabilita in caso di eventi atmosferici.</p>
-          </button>
-
-          <button class="service-card" data-service="taglio-erba">
-            <span class="tag">Verde pubblico</span>
-            <strong>Taglio erba e manutenzione del verde</strong>
-            <p>Interventi programmati per sfalcio, pulizia aree verdi e mantenimento di spazi pubblici e pertinenze.</p>
-          </button>
-
-          <button class="service-card" data-service="ristrutturazioni">
-            <span class="tag">Edilizia</span>
-            <strong>Ristrutturazioni e recupero edilizio</strong>
-            <p>Interventi su edifici pubblici e privati, recupero di immobili storici e adeguamenti funzionali.</p>
-          </button>
+          <div class="service-item" data-service="ristrutturazioni" role="listitem">
+            <button class="service-trigger" type="button" aria-expanded="false">
+              <span class="service-name">Ristrutturazioni e recupero edilizio</span>
+              <span class="service-meta">Edilizia</span>
+            </button>
+            <span class="service-underline" aria-hidden="true"></span>
+            <div class="service-panel">
+              <div class="service-panel-inner">
+                <p>
+                  Interventi su edifici pubblici e privati, recupero di immobili storici e adeguamenti funzionali
+                  di spazi interni ed esterni.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="service-detail" id="serviceDetail">
-          <div class="muted-title">Dettaglio servizio</div>
+        <aside class="service-aside" id="serviceAside" aria-live="polite">
+          <p class="section-kicker">Dettaglio</p>
           <h3 id="serviceDetailTitle">Bitumatura e asfaltature</h3>
           <p id="serviceDetailText">
-            Realizzazione e rifacimento di pavimentazioni stradali, marciapiedi, piste ciclabili e
-            parcheggi. Gestiamo tutte le fasi: fresatura, sottofondi, binder e tappeto d'usura,
-            garantendo qualita del manto e corretta regimazione delle acque.
+            Realizzazione e rifacimento di pavimentazioni stradali, marciapiedi, piste ciclabili e parcheggi.
+            Garantiamo qualità del manto e corretta regimazione delle acque.
           </p>
           <ul>
             <li>Sopralluogo tecnico in sito</li>
-            <li>Proposta d'intervento e cronoprogramma</li>
-            <li>Esecuzione lavori con direzione tecnica interna</li>
+            <li>Proposta d’intervento e cronoprogramma</li>
+            <li>Esecuzione con direzione tecnica interna</li>
             <li>Consegna e assistenza post-intervento</li>
           </ul>
-        </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- CONTATTI -->
-  <section id="contatti">
+  <section class="section section-dark" id="realizzazioni">
     <div class="container">
-      <div class="muted-title">Contatti</div>
-      <h2>Richiedi informazioni o un sopralluogo</h2>
-      <p>
-        Contattaci direttamente tramite i riferimenti qui sotto per informazioni, sopralluoghi e preventivi.
-      </p>
+      <div class="reveal">
+        <p class="section-kicker">Realizzazioni</p>
+        <h2 class="section-title">Cantieri sul territorio.</h2>
+        <p class="section-lede">
+          Una selezione di lavori eseguiti: restauri, strade, parchi, neve e manutenzione del verde.
+        </p>
+      </div>
 
-      <div class="contact-layout">
-        <div class="contact-card">
+      <div class="filter-bar reveal" id="projectsFilters" role="toolbar" aria-label="Filtra per categoria"></div>
+      <div class="projects-grid reveal" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="contatti">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-kicker">Contatti</p>
+        <h2 class="section-title">Parliamone di persona.</h2>
+        <p class="section-lede">
+          Scrivici o chiamaci per informazioni, sopralluoghi e preventivi. Indica eventuali riferimenti a bandi o capitolati.
+        </p>
+      </div>
+
+      <div class="contact-block reveal">
+        <div>
           <ul class="contact-list">
             <li>
               <span class="contact-label">Sede operativa</span>
-              <span class="contact-main">Via Virgilio 34, 74014 Laterza (TA)</span>
+              <a
+                class="contact-value"
+                href="https://www.google.com/maps/search/?api=1&query=Via+Virgilio+34,+74014+Laterza+TA"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Via Virgilio 34, 74014 Laterza (TA)</a>
             </li>
             <li>
               <span class="contact-label">Telefono</span>
-              <span class="contact-main">+39 099 821 3638</span>
+              <a class="contact-value" href="tel:+390998213638">+39 099 821 3638</a>
             </li>
             <li>
               <span class="contact-label">Email</span>
-              <span class="contact-main">asfaltostrade@libero.it</span>
+              <a class="contact-value" href="mailto:asfaltostrade@libero.it">asfaltostrade@libero.it</a>
             </li>
             <li>
               <span class="contact-label">PEC</span>
-              <span class="contact-main">costruzioniditarantosrl@pec.it</span>
+              <a class="contact-value" href="mailto:costruzioniditarantosrl@pec.it">costruzioniditarantosrl@pec.it</a>
             </li>
           </ul>
           <p class="contact-note">
-            Puoi indicare eventuali riferimenti a bandi, gare o capitolati. Siamo disponibili per sopralluoghi tecnici e preventivi dettagliati.
+            Disponibili per sopralluoghi tecnici e preventivi dettagliati su opere pubbliche e private.
           </p>
         </div>
+
+        <aside class="contact-cta">
+          <h3>Hai un cantiere da valutare?</h3>
+          <p>Un contatto diretto è il modo più rapido per avviare un confronto tecnico.</p>
+          <a class="btn btn-primary" href="tel:+390998213638">Chiama ora</a>
+        </aside>
       </div>
     </div>
   </section>
-
 </main>
 
-<footer>
-  <div class="container">
-    <span class="brand">COSTRUZIONI DI TARANTO srl</span> - P.IVA / CF: 02798280737 - Tutti i diritti riservati.
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><span class="footer-brand">Costruzioni Di Taranto srl</span></p>
+    <p>P.IVA / CF: 02798280737 · Tutti i diritti riservati.</p>
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Anteprima immagine" hidden>
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Chiudi anteprima">&times;</button>
+  <img id="lightboxImage" src="" alt="">
+</div>
+
 <script src="gallery-data.js"></script>
 <script>
-  // Scroll helper per header/logo
-  function scrollToSection(id) {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+  (function () {
+    var header = document.getElementById('siteHeader');
+    var hero = document.getElementById('home');
+    var navToggle = document.getElementById('navToggle');
+    var navList = document.getElementById('navList');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Mobile menu
-  const navToggle = document.getElementById('navToggle');
-  const navList = document.getElementById('navList');
-  if (navToggle) {
-    navToggle.addEventListener('click', function () {
-      navList.classList.toggle('open');
-    });
-  }
-  if (navList) {
-    navList.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        navList.classList.remove('open');
-      });
-    });
-  }
-
-  // Servizi - pannello dinamico
-  const serviceDetails = {
-    bitumatura: {
-      title: "Bitumatura e asfaltature",
-      text: "Realizzazione e rifacimento di pavimentazioni stradali, marciapiedi, piste ciclabili e parcheggi. Gestiamo fresatura, preparazione dei sottofondi, binder e tappeto d'usura, garantendo durabilita e sicurezza della viabilita."
-    },
-    parchi: {
-      title: "Parchi pubblici e aree verdi",
-      text: "Progettazione e realizzazione di parchi urbani, aree gioco, percorsi pedonali e ciclabili, con attenzione a arredi, illuminazione e inserimento paesaggistico, per spazi pubblici funzionali e fruibili."
-    },
-    ponti: {
-      title: "Ponti e opere d'arte",
-      text: "Manutenzione, adeguamento e realizzazione di ponti, sottopassi e opere d'arte, con soluzioni tecniche performanti e materiali certificati, nel rispetto delle normative vigenti."
-    },
-    neve: {
-      title: "Sgombero neve e emergenze",
-      text: "Mezzi dedicati per lo sgombero neve, il carico e il trasporto, con interventi rapidi in caso di eventi atmosferici eccezionali e ripristino della viabilita in tempi brevi."
-    },
-    "taglio-erba": {
-      title: "Taglio erba e manutenzione del verde",
-      text: "Servizi programmati di sfalcio, pulizia banchine, manutenzione di aree verdi pubbliche e pertinenze stradali, con squadre operative dedicate e mezzi idonei."
-    },
-    ristrutturazioni: {
-      title: "Ristrutturazioni e recupero edilizio",
-      text: "Interventi di ristrutturazione su edifici pubblici e privati, recupero di immobili storici e adeguamento funzionale di spazi interni ed esterni, con attenzione a finiture e impianti."
+    function closeNav() {
+      if (!navList || !navToggle) return;
+      navList.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Apri menu');
     }
-  };
 
-  const servicesGrid = document.getElementById('servicesGrid');
-  const serviceDetailTitle = document.getElementById('serviceDetailTitle');
-  const serviceDetailText = document.getElementById('serviceDetailText');
-  const heroCategoryButtons = document.getElementById('heroCategoryButtons');
+    function updateHeader() {
+      if (!header || !hero) return;
+      var scrolled = window.scrollY > 24;
+      var heroBottom = hero.offsetTop + hero.offsetHeight;
+      var overHero = window.scrollY < heroBottom - header.offsetHeight;
+      header.classList.toggle('is-scrolled', scrolled);
+      header.classList.toggle('is-over-hero', overHero);
+    }
 
-  function activateService(key) {
-    if (!servicesGrid || !key || !serviceDetails[key]) return;
-
-    servicesGrid.querySelectorAll('.service-card').forEach(function (card) {
-      card.classList.toggle('active', card.getAttribute('data-service') === key);
-    });
-
-    serviceDetailTitle.textContent = serviceDetails[key].title;
-    serviceDetailText.textContent = serviceDetails[key].text;
-  }
-
-  if (servicesGrid) {
-    servicesGrid.querySelectorAll('.service-card').forEach(function (card) {
-      card.addEventListener('click', function () {
-        activateService(card.getAttribute('data-service'));
-      });
-    });
-  }
-
-  // Realizzazioni - galleria automatica da gallery-data.js
-  let galleryProjects = [];
-  let filterButtons = [];
-  const projectsGrid = document.getElementById('projectsGrid');
-  const projectsFilters = document.getElementById('projectsFilters');
-  const preferredCategoryOrder = ["Restauri", "Strade", "Parchi", "Servizio Neve", "Taglio Erba"];
-
-  function buildCategoryOrder(items) {
-    const categories = Array.from(new Set(items.map(function (item) {
-      return item.category;
-    })));
-
-    const ordered = preferredCategoryOrder.filter(function (category) {
-      return categories.includes(category);
-    });
-
-    categories
-      .filter(function (category) {
-        return !ordered.includes(category);
-      })
-      .sort(function (a, b) {
-        return a.localeCompare(b, 'it');
-      })
-      .forEach(function (category) {
-        ordered.push(category);
+    if (navToggle && navList) {
+      navToggle.addEventListener('click', function () {
+        var open = !navList.classList.contains('is-open');
+        navList.classList.toggle('is-open', open);
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        navToggle.setAttribute('aria-label', open ? 'Chiudi menu' : 'Apri menu');
       });
 
-    ordered.push('Tutti');
-    return ordered;
-  }
-
-  function renderFilters(items) {
-    if (!projectsFilters) return;
-
-    const categories = buildCategoryOrder(items);
-    projectsFilters.innerHTML = categories.map(function (category, index) {
-      return `
-        <button class="filter-btn ${index === 0 ? 'active' : ''}" data-category="${category}">${category}</button>
-      `;
-    }).join('');
-
-    filterButtons = Array.from(projectsFilters.querySelectorAll('.filter-btn'));
-    filterButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        setProjectFilter(btn.getAttribute('data-category'));
+      navList.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeNav);
       });
-    });
-  }
+    }
 
-  function renderHeroCategories(items) {
-    if (!heroCategoryButtons) return;
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('resize', updateHeader);
+    updateHeader();
 
-    const categories = buildCategoryOrder(items).filter(function (category) {
-      return category !== 'Tutti';
-    });
+    /* Soft parallax on hero image */
+    var heroImg = document.querySelector('#heroMedia img');
+    if (heroImg && !reduceMotion) {
+      window.addEventListener('scroll', function () {
+        var y = Math.min(window.scrollY, hero ? hero.offsetHeight : 600);
+        heroImg.style.transform = 'scale(1.04) translateY(' + (y * 0.12) + 'px)';
+      }, { passive: true });
+    }
 
-    heroCategoryButtons.innerHTML = categories.map(function (category) {
-      return `
-        <button class="hero-tag" type="button" data-project-filter="${category}">${category}</button>
-      `;
-    }).join('');
+    /* Scroll reveal */
+    var reveals = document.querySelectorAll('.reveal');
+    if (reduceMotion) {
+      reveals.forEach(function (el) { el.classList.add('is-visible'); });
+    } else if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('is-visible'); });
+    }
 
-    heroCategoryButtons.querySelectorAll('.hero-tag').forEach(function (button) {
-      button.addEventListener('click', function () {
-        const projectCategory = button.getAttribute('data-project-filter');
+    /* Services accordion */
+    var serviceDetails = {
+      bitumatura: {
+        title: 'Bitumatura e asfaltature',
+        text: 'Realizzazione e rifacimento di pavimentazioni stradali, marciapiedi, piste ciclabili e parcheggi. Garantiamo qualità del manto, corretta regimazione delle acque e durabilità della viabilità.'
+      },
+      parchi: {
+        title: 'Parchi pubblici e aree verdi',
+        text: 'Progettazione e realizzazione di parchi urbani, aree gioco e percorsi pedonali e ciclabili, con attenzione ad arredi, illuminazione e inserimento paesaggistico.'
+      },
+      ponti: {
+        title: 'Ponti e opere d’arte',
+        text: 'Manutenzione, adeguamento e realizzazione di ponti, sottopassi e opere d’arte con soluzioni tecniche performanti e materiali certificati, nel rispetto delle normative vigenti.'
+      },
+      neve: {
+        title: 'Sgombero neve e emergenze',
+        text: 'Mezzi dedicati per sgombero, carico e trasporto neve, con interventi rapidi in caso di eventi atmosferici eccezionali e ripristino della viabilità in tempi brevi.'
+      },
+      'taglio-erba': {
+        title: 'Taglio erba e manutenzione del verde',
+        text: 'Servizi programmati di sfalcio, pulizia banchine e manutenzione di aree verdi pubbliche e pertinenze stradali, con squadre operative dedicate e mezzi idonei.'
+      },
+      ristrutturazioni: {
+        title: 'Ristrutturazioni e recupero edilizio',
+        text: 'Interventi di ristrutturazione su edifici pubblici e privati, recupero di immobili storici e adeguamento funzionale di spazi interni ed esterni, con attenzione a finiture e impianti.'
+      }
+    };
 
-        if (projectCategory) {
-          setProjectFilter(projectCategory);
-          scrollToSection('realizzazioni');
+    var serviceList = document.getElementById('serviceList');
+    var serviceDetailTitle = document.getElementById('serviceDetailTitle');
+    var serviceDetailText = document.getElementById('serviceDetailText');
+
+    function activateService(key) {
+      if (!serviceList || !serviceDetails[key]) return;
+      serviceList.querySelectorAll('.service-item').forEach(function (item) {
+        var open = item.getAttribute('data-service') === key;
+        item.classList.toggle('is-open', open);
+        var trigger = item.querySelector('.service-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      serviceDetailTitle.textContent = serviceDetails[key].title;
+      serviceDetailText.textContent = serviceDetails[key].text;
+    }
+
+    if (serviceList) {
+      serviceList.querySelectorAll('.service-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.service-item');
+          if (!item) return;
+          activateService(item.getAttribute('data-service'));
+        });
+      });
+    }
+
+    /* Gallery */
+    var galleryProjects = [];
+    var filterButtons = [];
+    var projectsGrid = document.getElementById('projectsGrid');
+    var projectsFilters = document.getElementById('projectsFilters');
+    var preferredCategoryOrder = ['Restauri', 'Strade', 'Parchi', 'Servizio Neve', 'Taglio Erba'];
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImage = document.getElementById('lightboxImage');
+    var lightboxClose = document.getElementById('lightboxClose');
+    var lastFocus = null;
+
+    function encodeImageUrl(path) {
+      return path.split('/').map(function (segment) {
+        return encodeURIComponent(segment);
+      }).join('/');
+    }
+
+    function buildCategoryOrder(items) {
+      var categories = Array.from(new Set(items.map(function (item) { return item.category; })));
+      var ordered = preferredCategoryOrder.filter(function (category) {
+        return categories.includes(category);
+      });
+      categories
+        .filter(function (category) { return ordered.indexOf(category) === -1; })
+        .sort(function (a, b) { return a.localeCompare(b, 'it'); })
+        .forEach(function (category) { ordered.push(category); });
+      ordered.unshift('Tutti');
+      return ordered;
+    }
+
+    function renderFilters(items) {
+      if (!projectsFilters) return;
+      var categories = buildCategoryOrder(items);
+      projectsFilters.innerHTML = categories.map(function (category, index) {
+        return '<button class="filter-btn' + (index === 0 ? ' is-active' : '') + '" type="button" data-category="' + category + '">' + category + '</button>';
+      }).join('');
+      filterButtons = Array.from(projectsFilters.querySelectorAll('.filter-btn'));
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setProjectFilter(btn.getAttribute('data-category'));
+        });
+      });
+    }
+
+    function renderProjects(category) {
+      if (!projectsGrid) return;
+      var visible = galleryProjects.filter(function (project) {
+        return !category || category === 'Tutti' || category === project.category;
+      });
+
+      if (!visible.length) {
+        projectsGrid.innerHTML = '<p class="projects-empty">Nessuna realizzazione in questa categoria.</p>';
+        return;
+      }
+
+      projectsGrid.innerHTML = visible.map(function (project, index) {
+        var src = encodeImageUrl(project.image);
+        var alt = 'Realizzazione — ' + project.category;
+        return (
+          '<button class="project-card" type="button" data-category="' + project.category + '" data-src="' + src + '" data-alt="' + alt + '" aria-label="Apri anteprima: ' + alt + '">' +
+            '<img src="' + src + '" alt="' + alt + '" loading="' + (index < 6 ? 'eager' : 'lazy') + '" width="800" height="600">' +
+          '</button>'
+        );
+      }).join('');
+
+      projectsGrid.querySelectorAll('.project-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          openLightbox(card.getAttribute('data-src'), card.getAttribute('data-alt'), card);
+        });
+      });
+    }
+
+    function setProjectFilter(category) {
+      if (!filterButtons.length) return;
+      var available = filterButtons.map(function (button) { return button.getAttribute('data-category'); });
+      var next = available.indexOf(category) !== -1 ? category : 'Tutti';
+      filterButtons.forEach(function (button) {
+        button.classList.toggle('is-active', button.getAttribute('data-category') === next);
+      });
+      renderProjects(next);
+    }
+
+    function openLightbox(src, alt, trigger) {
+      if (!lightbox || !lightboxImage || !src) return;
+      lastFocus = trigger || document.activeElement;
+      lightboxImage.src = src;
+      lightboxImage.alt = alt || '';
+      lightbox.hidden = false;
+      requestAnimationFrame(function () {
+        lightbox.classList.add('is-open');
+      });
+      document.body.style.overflow = 'hidden';
+      if (lightboxClose) lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      if (!lightbox || !lightboxImage) return;
+      lightbox.classList.remove('is-open');
+      document.body.style.overflow = '';
+      setTimeout(function () {
+        if (!lightbox.classList.contains('is-open')) {
+          lightbox.hidden = true;
+          lightboxImage.src = '';
         }
+      }, 250);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if (lightbox) {
+      lightbox.addEventListener('click', function (event) {
+        if (event.target === lightbox) closeLightbox();
       });
-    });
-  }
-
-  function renderProjects(category) {
-    if (!projectsGrid) return;
-
-    const visibleProjects = galleryProjects.filter(function (project) {
-      return !category || category === 'Tutti' || category === project.category;
+    }
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && lightbox && lightbox.classList.contains('is-open')) {
+        closeLightbox();
+      }
     });
 
-    if (!visibleProjects.length) {
-      projectsGrid.innerHTML = '';
-      return;
+    if (window.__galleryData && Array.isArray(window.__galleryData.items)) {
+      galleryProjects = window.__galleryData.items;
+      renderFilters(galleryProjects);
+      setProjectFilter('Tutti');
+    } else if (projectsGrid) {
+      projectsGrid.innerHTML = '<p class="projects-empty">Galleria non disponibile.</p>';
     }
-
-    projectsGrid.innerHTML = visibleProjects.map(function (project) {
-      return `
-        <div class="project-card" data-category="${project.category}">
-          <div class="project-image" style="background-image: url('${project.image}');" aria-label="${project.category}"></div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  function setProjectFilter(category) {
-    if (!filterButtons.length) return;
-
-    const availableCategories = filterButtons.map(function (button) {
-      return button.getAttribute('data-category');
-    });
-    const nextCategory = availableCategories.includes(category) ? category : 'Tutti';
-
-    filterButtons.forEach(function (button) {
-      button.classList.toggle('active', button.getAttribute('data-category') === nextCategory);
-    });
-    renderProjects(nextCategory);
-  }
-
-  if (window.__galleryData && Array.isArray(window.__galleryData.items)) {
-    galleryProjects = window.__galleryData.items;
-    renderFilters(galleryProjects);
-    renderHeroCategories(galleryProjects);
-    setProjectFilter('Restauri');
-  } else {
-    if (projectsGrid) {
-      projectsGrid.innerHTML = '';
-    }
-    if (projectsFilters) {
-      projectsFilters.innerHTML = '';
-    }
-    if (heroCategoryButtons) {
-      heroCategoryButtons.innerHTML = '';
-    }
-  }
-
-  activateService('bitumatura');
+  })();
 </script>
-
 </body>
 </html>
